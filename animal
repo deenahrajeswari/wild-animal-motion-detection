@@ -1,0 +1,35 @@
+int pirPin = 7;      // PIR sensor output connected to D7
+int ledPin = 13;     // LED connected to D13
+int buzzerPin = 8;   // Buzzer connected to D8
+int pirState = LOW;  // Assume no motion at start
+int val = 0;         // Variable to store PIR sensor reading
+
+void setup() {
+  pinMode(pirPin, INPUT);      // PIR as input
+  pinMode(ledPin, OUTPUT);     // LED as output
+  pinMode(buzzerPin, OUTPUT);  // Buzzer as output
+  Serial.begin(9600);
+  Serial.println("🐾 Animal Motion Detection System Initialized...");
+}
+
+void loop() {
+  val = digitalRead(pirPin);  // Read PIR output
+
+  if (val == HIGH) {  // Motion detected
+    digitalWrite(ledPin, HIGH);
+    digitalWrite(buzzerPin, HIGH);  // Turn buzzer ON
+
+    if (pirState == LOW) {
+      Serial.println("⚠️ Motion Detected! (Animal Movement)");
+      pirState = HIGH;
+    }
+  } else {  // No motion detected
+    digitalWrite(ledPin, LOW);
+    digitalWrite(buzzerPin, LOW);  // Turn buzzer OFF
+
+    if (pirState == HIGH) {
+      Serial.println("No motion...");
+      pirState = LOW;
+    }
+  }
+}
